@@ -1,0 +1,15 @@
+---
+import { loadSite } from '../lib/site';
+const site = loadSite(process.env.SITE as string);
+---
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.person.name}</title>
+  </head>
+  <body>
+    <h1>{site.person.name}</h1>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "name": "geo-webapp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "check": "node scripts/sites.mjs check",
+    "build:all": "node scripts/sites.mjs build",
+    "build:site": "astro build",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:a11y": "node tests/a11y.mjs",
+    "new-site": "node scripts/sites.mjs new",
+    "delete-site": "node scripts/sites.mjs delete"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}

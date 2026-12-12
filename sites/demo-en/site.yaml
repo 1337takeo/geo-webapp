@@ -1,0 +1,23 @@
+domain: sam-sample.example
+lang: en
+deploy: false
+updated: 2026-12-12
+subject: self
+allowTraining: false
+person:
+  name: Sam Sample
+  givenName: Sam
+  familyName: Sample
+  alternateName: []
+  jobTitle: Bridge engineer
+  worksFor: { name: Sample Structures, url: "https://structures.example" }
+  location: Sampletown
+  description: Sam Sample is a bridge engineer in Sampletown who designs and inspects footbridges.
+  knowsAbout: [Bridge engineering, Structural inspection]
+  sameAs: ["https://profile.example/sam-sample"]
+facts:
+  - { label: Education, value: "Civil engineering, Sampletown University (2014)" }
+legal:
+  name: Sam Sample
+  address: [1 Example Street, Sampletown]
+  email: contact@sam-sample.example
