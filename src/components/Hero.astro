@@ -1,0 +1,9 @@
+---
+import type { Site } from '../lib/site';
+const { person } = Astro.props.site as Site;
+---
+<header class="hero">
+  <h1>{person.name}</h1>
+  <p>{person.description}</p>
+  {person.image && <img src={person.image.src} alt={person.image.alt} width={person.image.width} height={person.image.height} />}
+</header>

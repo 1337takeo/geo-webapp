@@ -1,0 +1,21 @@
+---
+import type { Site } from '../lib/site';
+import { ui } from '../lib/i18n';
+const site = Astro.props.site as Site;
+const { person, facts } = site;
+const t = ui[site.lang];
+const rows: { label: string; value: string; href?: string }[] = [
+  { label: t.jobTitle, value: person.jobTitle },
+  ...(person.worksFor ? [{ label: t.worksFor, value: person.worksFor.name, href: person.worksFor.url }] : []),
+  ...(person.location ? [{ label: t.location, value: person.location }] : []),
+  ...(person.knowsAbout.length ? [{ label: t.knowsAbout, value: person.knowsAbout.join(', ') }] : []),
+  ...(person.alternateName.length ? [{ label: t.alternateName, value: person.alternateName.join(', ') }] : []),
+  ...facts,
+];
+---
+<section aria-labelledby="facts-h">
+  <h2 id="facts-h">{t.facts}</h2>
+  <dl>
+    {rows.map((r) => (<><dt>{r.label}</dt><dd>{r.href ? <a href={r.href}>{r.value}</a> : r.value}</dd></>))}
+  </dl>
+</section>

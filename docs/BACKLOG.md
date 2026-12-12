@@ -20,7 +20,7 @@ do not reword items.
   (valid passes; every failing case listed in ARCHITECTURE CI step 2 fails),
   `tests/pages.test.mjs` (html lang, one h1, non-empty title).
   Accept: `ALL`
-- [ ] B3 Template and home page. `layouts/Base.astro`, components Hero, FactList (fields per ARCHITECTURE), Sections (content collection),
+- [x] B3 Template and home page. `layouts/Base.astro`, components Hero, FactList (fields per ARCHITECTURE), Sections (content collection),
   Profiles, Footer (last updated; legal links may 404 until B7), `lib/i18n.ts`, `styles/global.css`. No client JS.
   Tests: home title format, first paragraph contains the name, sections render as h2 in `order`.
   Accept: `ALL`
