@@ -48,7 +48,21 @@ export const siteSchema = z
     facts: z.array(z.object({ label: str, value: str }).strict()).default([]),
     legal: z.object({ name: str, address: z.array(str), email: str }).strict(),
   })
-  .strict();
+  .strict()
+  .superRefine((s, ctx) => {
+    const bad = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
+    if (s.subject === 'other') {
+      if (!s.consent) bad(['consent'], 'subject: other requires consent');
+      else {
+        const scope = s.consent.scope;
+        if (!scope.includes('name') || !scope.includes('bio')) bad(['consent', 'scope'], 'scope must contain name and bio');
+        if (s.person.image && !scope.includes('photo')) bad(['person', 'image'], 'image requires photo scope');
+        if (s.person.sameAs.length && !scope.includes('links')) bad(['person', 'sameAs'], 'sameAs requires links scope');
+      }
+    }
+    if (s.deploy && s.domain.endsWith('.example')) bad(['domain'], 'deploy requires a real domain');
+    if (!s.person.description.includes(s.person.name)) bad(['person', 'description'], 'description must contain the name');
+  });
 
 export type Site = z.infer<typeof siteSchema>;
 

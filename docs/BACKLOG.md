@@ -15,7 +15,7 @@ do not reword items.
   `sites/_template`, `sites/demo-de`, `sites/demo-en` (fictional, as specified, with two Markdown sections each),
   minimal `src/pages/index.astro` (h1 = name).
   Accept: `pnpm install && pnpm check && pnpm build:all && test -f dist/demo-de/index.html && test -f dist/demo-en/index.html`
-- [ ] B2 Schema refinements and test harness. Add the refinements from ARCHITECTURE to `src/lib/site.ts`.
+- [x] B2 Schema refinements and test harness. Add the refinements from ARCHITECTURE to `src/lib/site.ts`.
   `tests/helpers.mjs` (slugs from `sites/`, pages from `dist/<slug>`), `tests/schema.test.mjs` with fixtures
   (valid passes; every failing case listed in ARCHITECTURE CI step 2 fails),
   `tests/pages.test.mjs` (html lang, one h1, non-empty title).
