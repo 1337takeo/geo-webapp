@@ -35,7 +35,7 @@ do not reword items.
   Tests: `*` group never disallows `/`; search/user bots never in a Disallow group; training group present
   exactly when `allowTraining: false`; absolute `Sitemap:` line.
   Accept: `ALL`
-- [ ] B7 Legal pages. `pages/impressum.astro`, `pages/privacy.astro` (privacy template text de/en in i18n,
+- [x] B7 Legal pages. `pages/impressum.astro`, `pages/privacy.astro` (privacy template text de/en in i18n,
   outline in ARCHITECTURE), Footer links on every page.
   Tests: both pages exist per site, linked from every page, Impressum shows `legal.name` and `legal.email`.
   Accept: `ALL`
