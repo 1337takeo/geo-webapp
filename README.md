@@ -69,8 +69,9 @@ Automation cannot and must not do these.
 
 1. **GitHub settings**: allow GitHub Actions; if your plan allows it, add a branch rule on `main` that requires a
    pull request.
-2. **Review and merge** the PR `build -> main` when no build run is active. To unblock an item marked `BLOCKED`,
-   fix the cause and delete the `BLOCKED: ...` text on branch `build` (not on `main`).
+2. **Review and merge** feature branches: open a pull request from the newest one into `main` and merge with a
+   merge commit (not squash). It contains all earlier unmerged work. To unblock an item marked `BLOCKED`, fix the
+   cause and delete the `BLOCKED: ...` text on the newest branch.
 3. Turn off the scheduled build once `docs/BACKLOG.md` is all checked.
 4. **Cloudflare** (once): create the account, add each domain as a zone (DNS on Cloudflare), check
    Security > Settings > AI Crawler and Agent access = Allow and that no managed robots.txt is added. Create an

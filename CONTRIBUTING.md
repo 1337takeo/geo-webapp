@@ -19,3 +19,6 @@ Astro 7 static output, TypeScript strict, pnpm, Node >= 22.23.4 (in the cloud: `
 - New logic gets one assertion in `tests/`. Fix the cause, never weaken a test to pass.
 - If the code must differ from `docs/ARCHITECTURE.md`, update the affected lines there in the same commit.
 - Small diffs, no code "for later". Do not hand-edit `dist/` or the lockfile.
+
+## Branches
+- Branches: one per work item, `feature/<what-it-does>` (or `fix/`, `chore/`, `ci/`, `docs/`, `test/`), kebab-case.
