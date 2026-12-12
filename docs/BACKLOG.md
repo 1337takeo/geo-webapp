@@ -1,7 +1,7 @@
 # Backlog
 
-The routine takes the **first unchecked** item, does only that item, runs its acceptance command and ticks it.
-If an item says `BLOCKED`, the routine stops and waits for a human. Spec: `docs/ARCHITECTURE.md`.
+Each build run takes the **first unchecked** item, does only that item, runs its acceptance command and ticks it.
+If an item says `BLOCKED`, the run stops and waits for a human. Spec: `docs/ARCHITECTURE.md`.
 Only tick `[x]` or append ` BLOCKED: <reason>` to the end of the `- [ ] Bn` line itself (first line of the item);
 do not reword items.
 
@@ -57,10 +57,10 @@ do not reword items.
   Accept: `ALL && pnpm test:a11y`
 - [ ] B12 Deploy job. `list --deploy --json` in `scripts/sites.mjs` (+ test), `wrangler` dev dependency, job `deploy`
   in ci.yml (ARCHITECTURE CI step 4 and Deploy: `setup` + `deploy` jobs; `concurrency: deploy`).
-  Never run a real deploy from the routine.
+  Never run a real deploy from an automated run.
   Accept: `ALL && test "$(node scripts/sites.mjs list --deploy --json)" = "[]" && pnpm exec wrangler --version && node -e "require('yaml').parse(require('fs').readFileSync('.github/workflows/ci.yml','utf8'))"`
 - [ ] B13 Walk-through and docs sync. Exception to the site rule, for this item only: run the README "Add a site"
   flow for a throwaway site (`pnpm new-site e2e-check e2e-check.example --lang en`, fill TODOs with fictional values,
   `build:all`, `test`), then `pnpm delete-site e2e-check`; never commit it. Make README, ARCHITECTURE and the
-  "Stack and commands" lines of CLAUDE.md match the real commands and files.
+  "Stack and commands" lines of CONTRIBUTING.md match the real commands and files.
   Accept: `ALL && pnpm test:a11y && test ! -e sites/e2e-check`

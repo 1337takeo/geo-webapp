@@ -12,8 +12,8 @@ code from older Astro may not work. If docs.astro.build is unreachable, read the
 ## Folders
 
 ```
-CLAUDE.md  README.md  package.json  pnpm-lock.yaml  astro.config.ts  tsconfig.json  .gitignore
-docs/                 RESEARCH.md ARCHITECTURE.md BACKLOG.md ROUTINE.md
+CONTRIBUTING.md  README.md  package.json  pnpm-lock.yaml  astro.config.ts  tsconfig.json  .gitignore
+docs/                 RESEARCH.md ARCHITECTURE.md BACKLOG.md
 src/
   content.config.ts   collection "sections": glob('*.md', base ./sites/$SITE/content)
   lib/site.ts         Zod schema for site.yaml + loadSite(slug); used by config, pages, scripts, tests
@@ -215,6 +215,6 @@ live Worker (human step: `npx wrangler delete --name geo-<slug>`).
   consent and the photographer's licence. Tell the person what is published (Art. 14). On withdrawal or erasure
   request: delete the site within one month (README "Delete a site"), including git history if the repo is public
   or shared.
-- The routine never sets `subject: other`, never writes `consent` (except test fixtures) and never writes about real people.
+- Automation never sets `subject: other`, never writes `consent` (except test fixtures) and never writes about real people.
 - Repo is public: no secrets in it, dummy data only until real sites are decided. Real site data would stay in
   git history unless history is rewritten.

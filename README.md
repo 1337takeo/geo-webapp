@@ -10,10 +10,9 @@ facts easy to find and check, and you measure the result.
 
 - Research and sources: `docs/RESEARCH.md`
 - Stack, folders, schema, checks, deploy, privacy: `docs/ARCHITECTURE.md`
-- Work queue for the build routine: `docs/BACKLOG.md`
-- The cloud routine that builds the code: `docs/ROUTINE.md`
+- Work queue: `docs/BACKLOG.md`
 
-> Status: seed. The code does not exist yet. The routine builds it item by item from `docs/BACKLOG.md`.
+> Status: in progress. It is built item by item from `docs/BACKLOG.md`.
 > The commands below work once the backlog is done.
 
 ## Requirements
@@ -66,22 +65,19 @@ npx wrangler deploy --name geo-<slug> --assets dist/<slug> --domain <domain> --c
 
 ## Human-only steps
 
-The routine cannot and must not do these.
+Automation cannot and must not do these.
 
-1. **Seed push** (once): in this folder
-   `git init -b main && git add . && git commit -m "docs: seed" && git remote add origin <repo-url> && git push -u origin main`
-2. **GitHub settings**: allow GitHub Actions; if your plan allows it, add a branch rule on `main` that requires a
-   pull request (routines can technically push to any branch).
-3. **Create the routine** exactly as in `docs/ROUTINE.md`. Turn it off when `docs/BACKLOG.md` is all checked.
-4. **Review and merge** the PR `claude/build -> main` with a merge commit (not squash), at a time when no run is
-   active. To unblock an item marked `BLOCKED`, fix the cause and delete the `BLOCKED: ...` text on branch
-   `claude/build` (not on `main`).
-5. **Cloudflare** (once): create the account, add each domain as a zone (DNS on Cloudflare), check
+1. **GitHub settings**: allow GitHub Actions; if your plan allows it, add a branch rule on `main` that requires a
+   pull request.
+2. **Review and merge** the PR `build -> main` when no build run is active. To unblock an item marked `BLOCKED`,
+   fix the cause and delete the `BLOCKED: ...` text on branch `build` (not on `main`).
+3. Turn off the scheduled build once `docs/BACKLOG.md` is all checked.
+4. **Cloudflare** (once): create the account, add each domain as a zone (DNS on Cloudflare), check
    Security > Settings > AI Crawler and Agent access = Allow and that no managed robots.txt is added. Create an
    API token for Workers deploys and add the GitHub Actions secrets `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`. Accept Cloudflare's data processing agreement (GDPR Art. 28) and name Cloudflare in the
    privacy page.
-6. **All real content**: names, facts, photos, consent, legal details (Impressum). Have the Impressum and privacy
+5. **All real content**: names, facts, photos, consent, legal details (Impressum). Have the Impressum and privacy
    text checked; the template text is not legal advice.
 
 ## Measuring

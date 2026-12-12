@@ -1,4 +1,4 @@
-# CLAUDE.md
+# Contributing
 
 Read `docs/ARCHITECTURE.md` before changing code. Work items live in `docs/BACKLOG.md`.
 
