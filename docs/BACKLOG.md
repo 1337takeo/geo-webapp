@@ -31,7 +31,7 @@ do not reword items.
 - [x] B5 JSON-LD. `lib/jsonld.ts` + script tag on home (graph as in ARCHITECTURE).
   Tests: parses; `@id`s link up; name = h1; every sameAs is a visible link; dateModified = `updated`; no FAQPage/HowTo.
   Accept: `ALL`
-- [ ] B6 robots.txt. `lib/robots.ts` + `pages/robots.txt.ts` (crawler policy).
+- [x] B6 robots.txt. `lib/robots.ts` + `pages/robots.txt.ts` (crawler policy).
   Tests: `*` group never disallows `/`; search/user bots never in a Disallow group; training group present
   exactly when `allowTraining: false`; absolute `Sitemap:` line.
   Accept: `ALL`
