@@ -24,7 +24,7 @@ do not reword items.
   Profiles, Footer (last updated; legal links may 404 until B7), `lib/i18n.ts`, `styles/global.css`. No client JS.
   Tests: home title format, first paragraph contains the name, sections render as h2 in `order`.
   Accept: `ALL`
-- [ ] B4 SEO head and sitemap. BaseHead (title, description, canonical, Open Graph + profile tags, og:image only
+- [x] B4 SEO head and sitemap. BaseHead (title, description, canonical, Open Graph + profile tags, og:image only
   with image), `pages/sitemap.xml.ts` (lastmod = `updated`, no priority/changefreq).
   Tests: canonical absolute and self, titles unique per site, description present, sitemap = built pages.
   Accept: `ALL`

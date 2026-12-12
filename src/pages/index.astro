@@ -7,7 +7,7 @@ import Profiles from '../components/Profiles.astro';
 import { loadSite } from '../lib/site';
 const site = loadSite(process.env.SITE as string);
 ---
-<Base site={site} title={`${site.person.name} – ${site.person.jobTitle}`}>
+<Base site={site} title={`${site.person.name} – ${site.person.jobTitle}`} description={site.person.description}>
   <Hero site={site} />
   <FactList site={site} />
   <Sections />

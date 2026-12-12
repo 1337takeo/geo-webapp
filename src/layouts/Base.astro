@@ -1,16 +1,15 @@
 ---
 import '../styles/global.css';
+import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import type { Site } from '../lib/site';
-interface Props { site: Site; title: string }
-const { site, title } = Astro.props;
+interface Props { site: Site; title: string; description: string; path?: string }
+const { site, title, description, path = '/' } = Astro.props;
 ---
 <!doctype html>
 <html lang={site.lang}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <BaseHead site={site} title={title} description={description} path={path} />
   </head>
   <body>
     <main><slot /></main>
