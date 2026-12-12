@@ -8,7 +8,7 @@ do not reword items.
 `ALL` = `pnpm install --frozen-lockfile && pnpm check && pnpm build:all && pnpm test`
 (run in bash with Node >= 22.23.4; in the cloud prefix `export PATH=/opt/node24/bin:$PATH &&`)
 
-- [ ] B1 Scaffold. package.json (type module, engines, scripts from ARCHITECTURE, `"packageManager": "pnpm@<pnpm -v>"`;
+- [x] B1 Scaffold. package.json (type module, engines, scripts from ARCHITECTURE, `"packageManager": "pnpm@<pnpm -v>"`;
   if install warns about ignored build scripts, list those packages in `pnpm.onlyBuiltDependencies`), `astro`, `yaml`,
   `@astrojs/check`, `typescript`, tsconfig strict, .gitignore (node_modules, dist, .astro), `astro.config.ts`
   (build model), `src/lib/site.ts` (schema without refinements + `loadSite`), `scripts/sites.mjs` (`list`, `build`, `check`),

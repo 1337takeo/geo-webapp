@@ -1,0 +1,21 @@
+domain: TODO-domain.example
+lang: en
+deploy: false
+updated: TODO-date
+subject: TODO-self-or-other
+allowTraining: TODO-true-or-false
+person:
+  name: TODO
+  givenName: TODO
+  familyName: TODO
+  alternateName: []
+  jobTitle: TODO
+  location: TODO
+  description: TODO
+  knowsAbout: [TODO]
+  sameAs: []
+facts: []
+legal:
+  name: TODO
+  address: [TODO]
+  email: TODO
