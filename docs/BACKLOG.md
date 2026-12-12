@@ -39,7 +39,7 @@ do not reword items.
   outline in ARCHITECTURE), Footer links on every page.
   Tests: both pages exist per site, linked from every page, Impressum shows `legal.name` and `legal.email`.
   Accept: `ALL`
-- [ ] B8 Guardrail tests. Meta CSP in BaseHead. Tests: no `<script>` except JSON-LD; no third-party origins except
+- [x] B8 Guardrail tests. Meta CSP in BaseHead. Tests: no `<script>` except JSON-LD; no third-party origins except
   `<a href>`; CSP present; no hidden-text CSS; no model-directed phrases; internal links resolve; no cross-site
   name leak between `dist/` folders.
   Accept: `ALL`
