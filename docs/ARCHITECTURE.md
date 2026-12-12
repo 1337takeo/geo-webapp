@@ -34,7 +34,7 @@ tests/                *.test.mjs (node:test), fixtures/, a11y.mjs
 ```
 
 Dependencies (only these): `astro`, `yaml`; dev: `@astrojs/check`, `typescript`, `playwright`,
-`@axe-core/playwright`, `wrangler`. Zod comes with Astro (`astro/zod`; confirm the import path in v7).
+`@axe-core/playwright`, `wrangler`, `@types/node` (types for `astro check`). Zod comes with Astro (`astro/zod`; confirm the import path in v7).
 Tests use `node:test` and regexes on our own output, no HTML parser.
 
 package.json scripts: `check` = `node scripts/sites.mjs check` (runs `astro check` with the first site),
