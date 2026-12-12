@@ -28,7 +28,7 @@ do not reword items.
   with image), `pages/sitemap.xml.ts` (lastmod = `updated`, no priority/changefreq).
   Tests: canonical absolute and self, titles unique per site, description present, sitemap = built pages.
   Accept: `ALL`
-- [ ] B5 JSON-LD. `lib/jsonld.ts` + script tag on home (graph as in ARCHITECTURE).
+- [x] B5 JSON-LD. `lib/jsonld.ts` + script tag on home (graph as in ARCHITECTURE).
   Tests: parses; `@id`s link up; name = h1; every sameAs is a visible link; dateModified = `updated`; no FAQPage/HowTo.
   Accept: `ALL`
 - [ ] B6 robots.txt. `lib/robots.ts` + `pages/robots.txt.ts` (crawler policy).

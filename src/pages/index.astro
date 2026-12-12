@@ -5,6 +5,7 @@ import FactList from '../components/FactList.astro';
 import Sections from '../components/Sections.astro';
 import Profiles from '../components/Profiles.astro';
 import { loadSite } from '../lib/site';
+import { jsonLdString } from '../lib/jsonld';
 const site = loadSite(process.env.SITE as string);
 ---
 <Base site={site} title={`${site.person.name} – ${site.person.jobTitle}`} description={site.person.description}>
@@ -12,4 +13,5 @@ const site = loadSite(process.env.SITE as string);
   <FactList site={site} />
   <Sections />
   <Profiles site={site} />
+  <script type="application/ld+json" set:html={jsonLdString(site)} />
 </Base>
