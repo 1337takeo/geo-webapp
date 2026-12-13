@@ -25,6 +25,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@types/node": "^24.19.5",
     "playwright": "^1.66.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.173.1"
   }
 }

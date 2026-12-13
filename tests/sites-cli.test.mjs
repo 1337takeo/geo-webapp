@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, cpSync, existsSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, cpSync, existsSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -25,6 +25,17 @@ test('new rejects bad slug, bad domain, bad lang and existing slug', () => {
   assert.notEqual(cli('new', 'ok', 'a.example', '--lang', 'fr').status, 0);
   assert.notEqual(cli('new', 'my-site', 'a.example', '--lang', 'en').status, 0);
   assert.equal(existsSync(join(tmp, 'ok')), false);
+});
+
+test('list --deploy --json returns only sites with deploy: true', () => {
+  const r = cli('list', '--deploy', '--json');
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), []);
+  const yaml = join(tmp, 'my-site', 'site.yaml');
+  const src = readFileSync(yaml, 'utf8');
+  writeFileSync(yaml, src.replace(/^deploy: .*$/m, 'deploy: true'));
+  const on = JSON.parse(cli('list', '--deploy', '--json').stdout);
+  assert.deepEqual(on, [{ slug: 'my-site', domain: 'my-site.example' }]);
 });
 
 test('delete refuses _template and missing slugs, removes a site', () => {

@@ -23,3 +23,51 @@ jobs:
       - run: pnpm build:all
       - run: pnpm test
       - run: pnpm test:a11y
+
+  setup:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+      has_secrets: ${{ steps.secrets.outputs.has_secrets }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: sites
+        run: echo "sites=$(node scripts/sites.mjs list --deploy --json)" >> "$GITHUB_OUTPUT"
+      - id: secrets
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "has_secrets=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_secrets=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: setup
+    if: needs.setup.outputs.sites != '[]' && needs.setup.outputs.has_secrets == 'true'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJSON(needs.setup.outputs.sites) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: SITE=${{ matrix.site.slug }} pnpm build:site
+      - run: pnpm exec wrangler deploy --name geo-${{ matrix.site.slug }} --assets dist/${{ matrix.site.slug }} --domain ${{ matrix.site.domain }} --compatibility-date 2026-12-01
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

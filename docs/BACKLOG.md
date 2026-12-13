@@ -55,7 +55,7 @@ do not reword items.
   system Chrome via `channel: 'chrome'`, fall back to `CHROME_PATH`), every page of every site; add as CI step.
   Fix any violation in the template.
   Accept: `ALL && pnpm test:a11y`
-- [ ] B12 Deploy job. `list --deploy --json` in `scripts/sites.mjs` (+ test), `wrangler` dev dependency, job `deploy`
+- [x] B12 Deploy job. `list --deploy --json` in `scripts/sites.mjs` (+ test), `wrangler` dev dependency, job `deploy`
   in ci.yml (ARCHITECTURE CI step 4 and Deploy: `setup` + `deploy` jobs; `concurrency: deploy`).
   Never run a real deploy from an automated run.
   Accept: `ALL && test "$(node scripts/sites.mjs list --deploy --json)" = "[]" && pnpm exec wrangler --version && node -e "require('yaml').parse(require('fs').readFileSync('.github/workflows/ci.yml','utf8'))"`

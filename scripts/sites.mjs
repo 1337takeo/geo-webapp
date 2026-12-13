@@ -1,5 +1,6 @@
 import { readdirSync, existsSync, rmSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { parse } from 'yaml';
 
 const sitesDir = () => process.env.SITES_DIR || 'sites';
 const list = () =>
@@ -16,7 +17,13 @@ function run(cmd, args, env = {}) {
 const [cmd, ...args] = process.argv.slice(2);
 
 if (cmd === 'list') {
-  console.log(list().join('\n'));
+  if (args.includes('--deploy')) {
+    const sites = list()
+      .map((slug) => ({ slug, ...parse(readFileSync(`${sitesDir()}/${slug}/site.yaml`, 'utf8')) }))
+      .filter((s) => s.deploy === true)
+      .map((s) => ({ slug: s.slug, domain: s.domain }));
+    console.log(args.includes('--json') ? JSON.stringify(sites) : sites.map((s) => s.slug).join('\n'));
+  } else console.log(list().join('\n'));
 } else if (cmd === 'build') {
   rmSync('dist', { recursive: true, force: true });
   const slugs = args.length ? args : list();
@@ -81,6 +88,6 @@ Human checklist:
   - archive or delete the consent record (kept outside the repo)
   - rewrite git history if the site must disappear from it`);
 } else {
-  console.error('usage: sites.mjs list | build [slug..] | check | new <slug> <domain> --lang de|en | delete <slug>');
+  console.error('usage: sites.mjs list [--deploy --json] | build [slug..] | check | new <slug> <domain> --lang de|en | delete <slug>');
   process.exit(1);
 }
