@@ -51,7 +51,7 @@ do not reword items.
   pnpm/action-setup + actions/setup-node 24 with pnpm cache). If the push of the workflow file is rejected,
   mark BLOCKED (human must allow it).
   Accept: `ALL && node -e "require('yaml').parse(require('fs').readFileSync('.github/workflows/ci.yml','utf8'))"`
-- [ ] B11 Accessibility check. `playwright`, `@axe-core/playwright`; `tests/a11y.mjs` (stdlib static server,
+- [x] B11 Accessibility check. `playwright`, `@axe-core/playwright`; `tests/a11y.mjs` (stdlib static server,
   system Chrome via `channel: 'chrome'`, fall back to `CHROME_PATH`), every page of every site; add as CI step.
   Fix any violation in the template.
   Accept: `ALL && pnpm test:a11y`
