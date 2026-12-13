@@ -43,7 +43,7 @@ do not reword items.
   `<a href>`; CSP present; no hidden-text CSS; no model-directed phrases; internal links resolve; no cross-site
   name leak between `dist/` folders.
   Accept: `ALL`
-- [ ] B9 new-site / delete-site. `new` and `delete` in `scripts/sites.mjs` (validation, `SITES_DIR` override,
+- [x] B9 new-site / delete-site. `new` and `delete` in `scripts/sites.mjs` (validation, `SITES_DIR` override,
   printed next steps / human checklist). `tests/sites-cli.test.mjs` on a temp dir (creates, rejects bad slug,
   bad domain, existing slug; delete refuses `_template` and missing; delete removes).
   Accept: `ALL && test -z "$(git ls-files --others sites/)"`
