@@ -47,7 +47,7 @@ do not reword items.
   printed next steps / human checklist). `tests/sites-cli.test.mjs` on a temp dir (creates, rejects bad slug,
   bad domain, existing slug; delete refuses `_template` and missing; delete removes).
   Accept: `ALL && test -z "$(git ls-files --others sites/)"`
-- [ ] B10 CI workflow. `.github/workflows/ci.yml` (steps 1-2 of ARCHITECTURE CI; `permissions: contents: read`;
+- [x] B10 CI workflow. `.github/workflows/ci.yml` (steps 1-2 of ARCHITECTURE CI; `permissions: contents: read`;
   pnpm/action-setup + actions/setup-node 24 with pnpm cache). If the push of the workflow file is rejected,
   mark BLOCKED (human must allow it).
   Accept: `ALL && node -e "require('yaml').parse(require('fs').readFileSync('.github/workflows/ci.yml','utf8'))"`
