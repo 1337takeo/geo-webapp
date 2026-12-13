@@ -59,7 +59,7 @@ do not reword items.
   in ci.yml (ARCHITECTURE CI step 4 and Deploy: `setup` + `deploy` jobs; `concurrency: deploy`).
   Never run a real deploy from an automated run.
   Accept: `ALL && test "$(node scripts/sites.mjs list --deploy --json)" = "[]" && pnpm exec wrangler --version && node -e "require('yaml').parse(require('fs').readFileSync('.github/workflows/ci.yml','utf8'))"`
-- [ ] B13 Walk-through and docs sync. Exception to the site rule, for this item only: run the README "Add a site"
+- [x] B13 Walk-through and docs sync. Exception to the site rule, for this item only: run the README "Add a site"
   flow for a throwaway site (`pnpm new-site e2e-check e2e-check.example --lang en`, fill TODOs with fictional values,
   `build:all`, `test`), then `pnpm delete-site e2e-check`; never commit it. Make README, ARCHITECTURE and the
   "Stack and commands" lines of CONTRIBUTING.md match the real commands and files.

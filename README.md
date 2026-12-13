@@ -12,8 +12,8 @@ facts easy to find and check, and you measure the result.
 - Stack, folders, schema, checks, deploy, privacy: `docs/ARCHITECTURE.md`
 - Work queue: `docs/BACKLOG.md`
 
-> Status: in progress. It is built item by item from `docs/BACKLOG.md`.
-> The commands below work once the backlog is done.
+> Status: the commands below work. The "Add a site" and "Delete a site" flows were walked through end to end
+> with a throwaway site.
 
 ## Requirements
 
@@ -23,10 +23,12 @@ Node >= 22.23.4 (24 recommended), pnpm. Deploy: a Cloudflare account and domains
 
 ```sh
 pnpm install
+pnpm check                # type-checks the project (astro check)
 pnpm build:all            # builds every site in sites/ into dist/<slug>/
 pnpm test                 # checks the built HTML (SEO, JSON-LD, robots, privacy rules)
 pnpm test:a11y            # accessibility check with axe (uses the system Chrome)
 pnpm build:all <slug>     # one site only (works on Windows too)
+SITE=<slug> pnpm build:site   # raw single-site build, as used by the deploy job
 ```
 
 ## Add a site
