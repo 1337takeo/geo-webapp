@@ -4,7 +4,7 @@ Read `docs/ARCHITECTURE.md` before changing code. Work items live in `docs/BACKL
 
 ## Stack and commands
 Astro 7 static output, TypeScript strict, pnpm, Node >= 22.23.4 (in the cloud: `export PATH=/opt/node24/bin:$PATH`).
-`pnpm install` · `pnpm check` · `pnpm build:all` · `pnpm test` (after build) · `pnpm test:a11y` · `SITE=<slug> pnpm build:site`
+`pnpm install` · `pnpm check` · `pnpm build:all` · `pnpm test` (after build) · `pnpm test:a11y` · `pnpm new-site <slug> <domain> --lang de|en` · `pnpm delete-site <slug>` · `SITE=<slug> pnpm build:site`
 
 ## Rules
 - One shared template. Sites differ only by data in `sites/<slug>/`. Never branch on a slug in code.

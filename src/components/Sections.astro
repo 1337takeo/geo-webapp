@@ -1,0 +1,11 @@
+---
+import { getCollection, render } from 'astro:content';
+const entries = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+{rendered.map(({ e, Content }) => (
+  <section>
+    <h2>{e.data.title}</h2>
+    <Content />
+  </section>
+))}

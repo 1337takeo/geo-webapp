@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadSite } from '../lib/site';
+import { ui, privacyText } from '../lib/i18n';
+const site = loadSite(process.env.SITE as string);
+const t = ui[site.lang];
+const text = privacyText(site.lang, site.legal.name, site.legal.email);
+---
+<Base site={site} title={`${t.privacy} – ${site.person.name}`} description={t.privacyDescription} path="/privacy/">
+  <h1>{t.privacy}</h1>
+  <p>{text.intro}</p>
+  {text.sections.map((s) => (
+    <section>
+      <h2>{s.heading}</h2>
+      <p>{s.text}</p>
+    </section>
+  ))}
+</Base>

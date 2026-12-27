@@ -1,0 +1,13 @@
+---
+import type { Site } from '../lib/site';
+import { ui } from '../lib/i18n';
+const site = Astro.props.site as Site;
+const t = ui[site.lang];
+---
+<footer>
+  <nav>
+    <a href="/impressum/">{t.impressum}</a>
+    <a href="/privacy/">{t.privacy}</a>
+  </nav>
+  <p>{t.updated}: <time datetime={site.updated}>{site.updated}</time></p>
+</footer>

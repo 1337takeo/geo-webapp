@@ -1,0 +1,23 @@
+domain: alex-beispiel.example
+lang: de
+deploy: false
+updated: 2026-12-12
+subject: self
+allowTraining: false
+person:
+  name: Alex Beispiel
+  givenName: Alex
+  familyName: Beispiel
+  alternateName: []
+  jobTitle: Stadtplaner
+  worksFor: { name: Beispiel Planung, url: "https://planung.example" }
+  location: Musterstadt
+  description: Alex Beispiel ist Stadtplaner in Musterstadt und plant Grünflächen für Wohnviertel.
+  knowsAbout: [Stadtplanung, Grünflächen]
+  sameAs: ["https://profile.example/alex-beispiel"]
+facts:
+  - { label: Studium, value: "Raumplanung, Universität Musterstadt (2015)" }
+legal:
+  name: Alex Beispiel
+  address: [Musterstraße 1, 12345 Musterstadt]
+  email: kontakt@alex-beispiel.example

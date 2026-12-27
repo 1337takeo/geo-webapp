@@ -1,0 +1,12 @@
+---
+import type { Site } from '../lib/site';
+import { ui } from '../lib/i18n';
+const site = Astro.props.site as Site;
+const links = site.person.sameAs;
+---
+{links.length > 0 && (
+  <section aria-labelledby="profiles-h">
+    <h2 id="profiles-h">{ui[site.lang].profiles}</h2>
+    <ul>{links.map((l) => <li><a href={l}>{l}</a></li>)}</ul>
+  </section>
+)}
